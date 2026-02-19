@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo Moderno</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#1e1e2f,#2a2a40);
+  min-height:100vh;
+  padding:40px 20px;
+  color:white;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:30px;
+  font-size:2.2rem;
+  letter-spacing:1px;
+}
+
+.search-box{
+  display:flex;
+  justify-content:center;
+  margin-bottom:30px;
+}
+
+.search-box input{
+  width:400px;
+  padding:14px 20px;
+  border-radius:50px;
+  border:none;
+  font-size:16px;
+  outline:none;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+}
+
+.search-box input::placeholder{
+  color:#bbb;
+}
+
+.search-box input:focus{
+  background:rgba(255,255,255,0.2);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  background:rgba(255,255,255,0.15);
+}
+
+.card h3{
+  margin-bottom:10px;
+  font-weight:500;
+}
+
+.price{
+  font-size:1.4rem;
+  font-weight:bold;
+  margin-bottom:10px;
+  color:#00e0ff;
+}
+
+.description{
+  font-size:0.9rem;
+  color:#ccc;
+}
+
+.counter{
+  text-align:right;
+  margin-bottom:15px;
+  font-size:0.9rem;
+  color:#aaa;
+}
+
+.no-results{
+  text-align:center;
+  padding:40px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🛒 Catálogo Tech</h1>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Buscar producto...">
+  </div>
+
+  <div class="counter" id="counter"></div>
+
+  <div class="grid" id="products"></div>
+</div>
+
+<script>
+const productos = [
+  {nombre:"Laptop Gamer", precio:15999.99, descripcion:"RTX 3060, 16GB RAM"},
+  {nombre:"Mouse RGB", precio:349.50, descripcion:"Inalámbrico 6 botones"},
+  {nombre:"Teclado Mecánico", precio:899.99, descripcion:"Switch Blue"},
+  {nombre:"Monitor 24\"", precio:3299.99, descripcion:"Full HD IPS"},
+  {nombre:"Audífonos Gaming", precio:699.99, descripcion:"Sonido 7.1"},
+  {nombre:"Silla Gamer", precio:4599.99, descripcion:"Reclinable ergonómica"}
+];
+
+const container = document.getElementById("products");
+const counter = document.getElementById("counter");
+const input = document.getElementById("search");
+
+function mostrar(lista){
+  container.innerHTML = "";
+
+  if(lista.length === 0){
+    container.innerHTML = "<div class='no-results'>No se encontraron productos</div>";
+    counter.innerHTML = "";
+    return;
+  }
+
+  counter.innerHTML = lista.length + " producto(s)";
+
+  lista.forEach(p=>{
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const precioFormateado = p.precio.toLocaleString("es-MX", {
+      minimumFractionDigits:2
+    });
+
+    card.innerHTML = `
+      <h3>${p.nombre}</h3>
+      <div class="price">$${precioFormateado} MXN</div>
+      <div class="description">${p.descripcion}</div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+input.addEventListener("input", function(){
+  const texto = this.value.toLowerCase();
+  const filtrados = productos.filter(p =>
+    p.nombre.toLowerCase().includes(texto) ||
+    p.descripcion.toLowerCase().includes(texto)
+  );
+  mostrar(filtrados);
+});
+
+mostrar(productos);
+</script>
+
+</body>
+</html>
